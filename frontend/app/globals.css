@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #fff;
+  background: #1d4f9a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Sky backgrounds: the page is the weather ---------- */
+.sky {
+  position: relative;
+  isolation: isolate;
+  background-attachment: fixed;
+  transition: background 900ms ease;
+}
+.sky-loading { background: linear-gradient(180deg, #2a62b8 0%, #5b96dd 60%, #8fbdee 100%); }
+.sky-clear-day { background: linear-gradient(180deg, #1f6fd0 0%, #4f9ae6 45%, #a7d3f7 100%); }
+.sky-partly-day { background: linear-gradient(180deg, #2b6cc0 0%, #5e95d2 50%, #a9c7e6 100%); }
+.sky-cloudy-day { background: linear-gradient(180deg, #4c5f78 0%, #6f8399 55%, #9eadbe 100%); }
+.sky-fog { background: linear-gradient(180deg, #6b7a8c 0%, #8d9aaa 55%, #b4bec9 100%); }
+.sky-rain-day { background: linear-gradient(180deg, #2c3f58 0%, #46617f 55%, #6f88a4 100%); }
+.sky-snow { background: linear-gradient(180deg, #5d7b9c 0%, #8ba7c4 55%, #c0d1e3 100%); }
+.sky-storm { background: linear-gradient(180deg, #14172a 0%, #2b2f4d 55%, #474b6c 100%); }
+.sky-golden { background: linear-gradient(180deg, #24275e 0%, #8a4a7a 40%, #e2825f 75%, #f5b56b 100%); }
+.sky-clear-night { background: linear-gradient(180deg, #040818 0%, #0d1b40 55%, #1c2f62 100%); }
+.sky-cloudy-night { background: linear-gradient(180deg, #0f1522 0%, #1f2a3b 55%, #34435a 100%); }
+.sky-rain-night { background: linear-gradient(180deg, #0a1220 0%, #182738 55%, #2a3c52 100%); }
+
+/* Soft light bloom + stars at night */
+.sky-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(255, 255, 255, 0.22), transparent 60%),
+    radial-gradient(40rem 24rem at 10% 110%, rgba(255, 255, 255, 0.12), transparent 60%);
+}
+.sky-clear-night .sky-fx,
+.sky-cloudy-night .sky-fx {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 8%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 44% 22%, #fff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 12%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 78% 26%, #fff 60%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 90% 9%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 55% 34%, #fff 60%, transparent 100%),
+    radial-gradient(1px 1px at 20% 40%, #fff 60%, transparent 100%),
+    radial-gradient(50rem 26rem at 80% -10%, rgba(255, 255, 255, 0.1), transparent 60%);
+  opacity: 0.85;
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass {
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 20, 60, 0.12);
+}
+.glass-solid {
+  background: rgba(20, 32, 56, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.glass-input,
+.glass-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 150ms ease;
+}
+.glass-btn:hover:not(:disabled),
+.glass-input:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+.focus-ring:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.temp-bar {
+  background: linear-gradient(90deg, #8ec5ff, #ffd166);
+}
+
+.scroll-fade {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+}
+
+/* ---------- Animated weather glyphs ---------- */
+.wx-icon { overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wx-anim .wx-sun { animation: wx-spin 24s linear infinite; }
+  .wx-anim .wx-cloud > path { animation: wx-drift 6s ease-in-out infinite; }
+  .wx-anim .wx-cloud-back > path { animation: wx-drift 8s ease-in-out infinite reverse; }
+  .wx-anim .wx-drop { animation: wx-fall 1.1s ease-in infinite; }
+  .wx-anim .wx-drop-2 { animation-delay: 0.35s; }
+  .wx-anim .wx-drop-3 { animation-delay: 0.7s; }
+  .wx-anim .wx-flake { animation: wx-flake 2.4s ease-in-out infinite; }
+  .wx-anim .wx-flake-2 { animation-delay: 0.8s; }
+  .wx-anim .wx-flake-3 { animation-delay: 1.6s; }
+  .wx-anim .wx-bolt { animation: wx-flash 2.6s ease-in-out infinite; transform-origin: 32px 40px; }
+  .wx-anim .wx-fog-1 { animation: wx-fog 4s ease-in-out infinite; }
+  .wx-anim .wx-fog-2 { animation: wx-fog 4s ease-in-out infinite reverse; }
+  .wx-anim .wx-star { animation: wx-twinkle 2.2s ease-in-out infinite; }
+  .wx-anim .wx-star-2 { animation-delay: 1.1s; }
+  .wx-anim .wx-moon { animation: wx-drift 7s ease-in-out infinite; }
+}
+
+@keyframes wx-spin { to { transform: rotate(360deg); } }
+@keyframes wx-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+@keyframes wx-fall {
+  0% { transform: translateY(-4px); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+@keyframes wx-flake {
+  0% { transform: translateY(-3px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+@keyframes wx-flash {
+  0%, 70%, 100% { opacity: 0.55; transform: scale(1); }
+  75% { opacity: 1; transform: scale(1.08); }
+  80% { opacity: 0.6; }
+  85% { opacity: 1; }
+}
+@keyframes wx-fog {
+  0%, 100% { transform: translateX(-2px); opacity: 0.7; }
+  50% { transform: translateX(2px); opacity: 1; }
+}
+@keyframes wx-twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
